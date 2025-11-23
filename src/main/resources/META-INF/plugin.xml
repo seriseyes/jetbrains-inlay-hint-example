@@ -1,0 +1,31 @@
+<idea-plugin>
+    <id>care.medsoft.MedsoftPlugin</id>
+    <name>Medsoft Plugin</name>
+    <vendor email="info@medsoft.care">Medsoft</vendor>
+
+    <depends>com.intellij.modules.lang</depends>
+    <depends>JavaScript</depends>
+
+    <extensions defaultExtensionNs="com.intellij.codeInsight">
+        <inlayProvider
+                language="JavaScript"
+                implementationClass="care.medsoft.inlay.FormInlayHintsProvider"/>
+        <inlayProvider
+                language="JavaScript"
+                implementationClass="care.medsoft.inlay.ColumnsInlayHintsProvider"/>
+        <inlayProvider
+                language="JavaScript"
+                implementationClass="care.medsoft.inlay.OptionsInlayHintsProvider"/>
+    </extensions>
+
+    <actions>
+        <action id="Medsoft.MedsoftFindLabel"
+                class="care.medsoft.inlay.SearchFormLabelAction"
+                text="Medsoft Find Label"
+                description="useForm ашигласан label хайх">
+            <add-to-group group-id="EditMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt shift M"/>
+        </action>
+    </actions>
+
+</idea-plugin>
